@@ -20,6 +20,7 @@ jobs:
         run: |
           mkdir keluaran && cd keluaran
           python ../simulasi_tsunami.py | tee ringkasan.txt
+          mkdir batimetri && cd batimetri && python ../../simulasi_batimetri.py | tee ringkasan.txt
       - uses: actions/upload-artifact@v4
         with:
           name: hasil-simulasi

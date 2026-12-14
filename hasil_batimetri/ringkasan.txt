@@ -1,0 +1,34 @@
+LULUS  air tenang tetap tenang
+LULUS  volume kekal
+LULUS  tidak ada fluks ke darat
+
+Konvergensi grid di stasiun lepas pantai (30 menit, acuan dx = 250 m)
+  dx = 2000 m  Ngliyep       galat gelombang = 0.138  galat puncak = 0.005
+  dx = 2000 m  Balekambang   galat gelombang = 0.261  galat puncak = 0.009
+  dx = 2000 m  Sendang Biru  galat gelombang = 0.303  galat puncak = 0.007
+  dx = 1000 m  Ngliyep       galat gelombang = 0.134  galat puncak = 0.002
+  dx = 1000 m  Balekambang   galat gelombang = 0.134  galat puncak = 0.000
+  dx = 1000 m  Sendang Biru  galat gelombang = 0.231  galat puncak = 0.002
+  dx =  500 m  Ngliyep       galat gelombang = 0.054  galat puncak = 0.000
+  dx =  500 m  Balekambang   galat gelombang = 0.150  galat puncak = 0.001
+  dx =  500 m  Sendang Biru  galat gelombang = 0.066  galat puncak = 0.001
+
+Grid 194 x 318, h maks 6609 m, C = 0.509
+
+Skenario Kecil
+  Ngliyep       h =  608 m | tiba   8.2 mnt | maks  0.21 m pada  14.5 mnt | min -0.10 m
+  Balekambang   h =  659 m | tiba   7.5 mnt | maks  0.20 m pada  14.1 mnt | min -0.12 m
+  Sendang Biru  h =  428 m | tiba   7.2 mnt | maks  0.25 m pada  14.3 mnt | min -0.18 m
+  pesisir: maks 1.53 m di 112.50 BT, rata-rata 0.70 m, tiba tercepat 7.5 mnt
+
+Skenario Sedang
+  Ngliyep       h =  608 m | tiba   5.8 mnt | maks  0.62 m pada  14.5 mnt | min -0.26 m
+  Balekambang   h =  659 m | tiba   5.7 mnt | maks  0.67 m pada  14.4 mnt | min -0.40 m
+  Sendang Biru  h =  428 m | tiba   6.0 mnt | maks  0.92 m pada  14.8 mnt | min -0.62 m
+  pesisir: maks 4.96 m di 112.71 BT, rata-rata 2.21 m, tiba tercepat 6.5 mnt
+
+Skenario Besar
+  Ngliyep       h =  608 m | tiba   4.7 mnt | maks  1.60 m pada  14.5 mnt | min -0.65 m
+  Balekambang   h =  659 m | tiba   4.7 mnt | maks  1.58 m pada  14.6 mnt | min -0.93 m
+  Sendang Biru  h =  428 m | tiba   5.3 mnt | maks  1.94 m pada  15.2 mnt | min -1.37 m
+  pesisir: maks 11.40 m di 112.78 BT, rata-rata 5.26 m, tiba tercepat 5.8 mnt

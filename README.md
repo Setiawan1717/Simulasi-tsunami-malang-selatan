@@ -16,3 +16,11 @@ Inti FDM disusun dengan bantuan AI (Claude).
 
 `validasi.png`, `cuplikan.png`, `maksimum.png`, `stasiun.png`, `tsunami.gif`,
 serta galat validasi dan uji konvergensi di terminal.
+
+## Versi batimetri asli
+
+    python simulasi_batimetri.py
+
+Data: ETOPO 2022 (NOAA NCEI), diambil lewat ERDDAP NOAA, disimpan di `data/batimetri.npz`.
+Sumber gempa masih idealisasi dan model linear tidak menghitung genangan di darat,
+sehingga hasilnya untuk pembelajaran, bukan untuk mitigasi bencana. Hasil ada di `hasil_batimetri/`.
