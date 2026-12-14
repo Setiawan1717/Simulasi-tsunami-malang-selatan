@@ -1,0 +1,29 @@
+LULUS  bentuk keluaran
+LULUS  muka air rata -> F = 0
+LULUS  turunan kedua arah x
+LULUS  turunan kedua arah y
+LULUS  kedalaman bervariasi arah x
+LULUS  kedalaman bervariasi arah y
+LULUS  tepi Neumann (volume kekal)
+LULUS  langkah awal
+LULUS  langkah waktu
+
+Galat L2 relatif (d'Alembert): 8.775e-04
+
+Konvergensi grid pada t = 600 s (acuan dx = 500 m)
+  dx = 2000 m : galat = 4.972e-03
+  dx = 1000 m : galat = 1.144e-03
+
+Kasus utama: laut lepas 4000 m (C = 0.396)
+  stasiun | kedalaman | waktu puncak | elevasi maks
+    60 km |    1625 m |      3.5 mnt |   0.60 m
+    30 km |     829 m |      8.2 mnt |   0.58 m
+     5 km |     166 m |     14.7 mnt |   0.85 m
+
+Sensitivitas: laut lepas 2000 m (C = 0.280)
+  stasiun | kedalaman | waktu puncak | elevasi maks
+    60 km |     819 m |      4.9 mnt |   0.60 m
+    30 km |     423 m |     11.5 mnt |   0.57 m
+     5 km |      93 m |     20.5 mnt |   0.83 m
+
+Selesai: validasi.png, cuplikan.png, maksimum.png, stasiun.png, tsunami.gif

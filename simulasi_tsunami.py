@@ -3,7 +3,7 @@
   d2(eta)/dt2 = div( g h grad(eta) )
 
 Indeks array: eta[j, i], j = arah selatan -> utara, i = arah barat -> timur.
-Cara pakai: isi tiga fungsi bertanda TUGAS, lalu jalankan file ini.
+Cara pakai: jalankan file ini.
 """
 import numpy as np
 import matplotlib
@@ -15,23 +15,34 @@ g = 9.81                      # m/s^2
 LX, LY = 200e3, 150e3         # ukuran domain (m)
 
 
-# ====================== INTI FDM (TUGAS: kamu yang tulis) ======================
+# ====================== INTI FDM  ======================
 def hitung_F(eta, h):
     """Kembalikan F (bentuk sama dengan eta):
     F = h(i+1/2)(eta[i+1]-eta[i]) - h(i-1/2)(eta[i]-eta[i-1]) + suku serupa arah j.
     h(i+1/2) = rata-rata h dua sel bertetangga. Tepi domain: Neumann.
     """
-    raise NotImplementedError("TUGAS 1: isi hitung_F")
+    # bingkai satu sel bernilai sama dengan tepi -> fluks di batas nol (Neumann)
+    e = np.pad(eta, 1, mode="edge")
+    H = np.pad(h, 1, mode="edge")
+    ec, hc = e[1:-1, 1:-1], H[1:-1, 1:-1]
+
+    # fluks di muka sel: h rata-rata dua sel x selisih eta
+    timur   = 0.5 * (hc + H[1:-1, 2:])  * (e[1:-1, 2:] - ec)
+    barat   = 0.5 * (hc + H[1:-1, :-2]) * (ec - e[1:-1, :-2])
+    utara   = 0.5 * (hc + H[2:, 1:-1])  * (e[2:, 1:-1] - ec)
+    selatan = 0.5 * (hc + H[:-2, 1:-1]) * (ec - e[:-2, 1:-1])
+
+    return (timur - barat) + (utara - selatan)
 
 
 def langkah_awal(eta0, F0, k):
     """Kembalikan eta pada n=1 (kecepatan awal nol). k = g*dt^2/dx^2."""
-    raise NotImplementedError("TUGAS 2: isi langkah_awal")
+    return eta0 + 0.5 * k * F0
 
 
 def langkah(eta, eta_lama, F, k):
     """Kembalikan eta pada n+1. k = g*dt^2/dx^2."""
-    raise NotImplementedError("TUGAS 3: isi langkah")
+    return 2 * eta - eta_lama + k * F
 
 
 # ============================ TES OTOMATIS ============================

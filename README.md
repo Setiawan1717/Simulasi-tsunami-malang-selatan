@@ -10,7 +10,7 @@ Batimetri diidealisasi (lereng linear 4000 m ke 20 m), bukan data survei.
     pip install numpy matplotlib pillow
     python simulasi_tsunami.py
 
-Tiga fungsi bertanda TUGAS (`hitung_F`, `langkah_awal`, `langkah`) harus diisi dulu.
+Inti FDM disusun dengan bantuan AI (Claude).
 
 ## Keluaran
 
