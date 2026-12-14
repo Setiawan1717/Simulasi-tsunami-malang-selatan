@@ -2,7 +2,8 @@
 
 Persamaan dan skema sama dengan simulasi_tsunami.py, ditambah topeng darat:
 muka sel yang berbatasan dengan darat tidak dilalui fluks (dinding pantul).
-Sumber gempa bersifat IDEALISASI (pasangan naik-turun memanjang), bukan model Okada.
+Sumber gempa: sesar naik pada bidang kontak subduksi, dihitung dengan model Okada (1985).
+Ukuran sesar dari skala Strasser dkk. (2010); parameter geometri adalah asumsi skenario.
 """
 import os
 import numpy as np
@@ -11,6 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 
+from okada import uz_dipslip
 from simulasi_tsunami import langkah_awal, langkah
 
 g = 9.81
@@ -23,11 +25,12 @@ AMBANG = 0.05           # |eta| penanda gelombang tiba (m)
 LOKASI = {"Ngliyep": (-8.385, 112.424), "Balekambang": (-8.403, 112.534),
           "Sendang Biru": (-8.434, 112.684)}
 STASIUN_LINTANG = -8.55  # stasiun pantau lepas pantai di selatan tiap lokasi
-SKENARIO = {             # amplitudo (m), panjang (km), bujur pusat, lintang pusat
-    "Kecil":  (0.5, 60, 112.60, -9.6),
-    "Sedang": (1.0, 120, 112.60, -9.6),
-    "Besar":  (2.0, 180, 112.60, -9.6),
-}
+SKENARIO = {"Mw 7,8": 7.8, "Mw 8,2": 8.2, "Mw 8,7": 8.7}
+UTAMA = "Mw 8,2"
+# geometri bidang sesar (asumsi): tepi atas dekat palung, miring ke utara
+BUJUR_SESAR, LINTANG_ATAS = 112.60, -10.30
+JURUS, KEMIRINGAN, DALAM_ATAS = 280.0, 12.0, 7.0    # derajat, derajat, km
+MU = 30e9                                           # modulus geser (Pa)
 
 
 def muat(dx=1000.0):
@@ -64,18 +67,25 @@ def hitung_F(eta, hx, hy):
     return F
 
 
-def sumber(m, amplitudo, panjang_km, bujur0, lintang0, strike=100.0):
-    """Sisi laut lepas terangkat, sisi darat turun setengahnya (idealisasi sesar naik)."""
+def sesar(mw):
+    """Panjang dan lebar (km) dari Strasser dkk. (2010); slip (m) dari momen seismik."""
+    L = 10**(-2.477 + 0.585 * mw)
+    W = 10**(-0.882 + 0.351 * mw)
+    slip = 10**(1.5 * mw + 9.1) / (MU * L * 1000 * W * 1000)
+    return L, W, slip
+
+
+def sumber(m, mw):
+    """Elevasi awal muka air = perpindahan vertikal dasar laut menurut Okada."""
+    L, W, slip = sesar(mw)
     BUJ, LIN = np.meshgrid(m["lon"], m["lat"])
-    e = (BUJ - bujur0) * KM_LON
-    n = (LIN - lintang0) * KM_LAT
-    s = np.radians(strike)
-    sepanjang = e * np.sin(s) + n * np.cos(s)
-    tegak = -e * np.cos(s) + n * np.sin(s)        # positif ke arah darat (utara)
-    amplop = np.exp(-(sepanjang / (panjang_km / 2))**4)
-    naik = np.exp(-(tegak / 20.0)**2)
-    turun = 0.5 * np.exp(-((tegak - 45.0) / 25.0)**2)
-    return amplitudo * amplop * (naik - turun) * m["laut"]
+    timur = (BUJ - BUJUR_SESAR) * KM_LON
+    utara = (LIN - LINTANG_ATAS) * KM_LAT
+    phi = np.radians(JURUS)
+    sd, cd = np.sin(np.radians(KEMIRINGAN)), np.cos(np.radians(KEMIRINGAN))
+    x = timur * np.sin(phi) + utara * np.cos(phi) + L / 2
+    y = -timur * np.cos(phi) + utara * np.sin(phi) + W * cd   # asal di tepi bawah
+    return uz_dipslip(x, y, DALAM_ATAS + W * sd, KEMIRINGAN, L, W, slip) * m["laut"]
 
 
 def redaman(m, lebar=20e3, a=0.015, dt=2.0):
@@ -118,7 +128,7 @@ def simulasi(m, eta0, dt=2.0, t_akhir=3600.0, simpan_tiap=60.0):
         baru = langkah(eta, lama, hitung_F(eta, hx, hy), k)
         lama, eta = eta * peredam, baru * peredam
         np.maximum(maks, eta, out=maks)
-        tiba[np.isnan(tiba) & (np.abs(eta) > AMBANG)] = (n + 1) * dt / 60
+        tiba[np.isnan(tiba) & (np.abs(eta - eta0) > AMBANG)] = (n + 1) * dt / 60
         rekam[n + 1] = st(eta)
         if (n + 1) % tiap == 0:
             cuplikan[(n + 1) * dt] = eta.copy()
@@ -165,13 +175,13 @@ def buat_grafik(m, r, semua, keluar):
 
     fig, axs = plt.subplots(2, 3, figsize=(13, 11), constrained_layout=True)
     for ax, menit in zip(axs.flat, (0, 8, 16, 24, 32, 45)):
-        im = peta(ax, m, r["cuplikan"][menit * 60.0], f"t = {menit} menit", "RdBu_r", -1, 1)
+        im = peta(ax, m, r["cuplikan"][menit * 60.0], f"t = {menit} menit", "RdBu_r", -2, 2)
     fig.colorbar(im, ax=axs, label="elevasi (m)", shrink=0.6)
     fig.savefig(p("cuplikan.png"), dpi=130); plt.close(fig)
 
     fig, axs = plt.subplots(1, 2, figsize=(13, 8), constrained_layout=True)
-    im = peta(axs[0], m, r["maks"], "Elevasi maksimum", "turbo", 0, 3)
-    fig.colorbar(im, ax=axs[0], label="m", shrink=0.7)
+    im = peta(axs[0], m, r["maks"], "Elevasi maksimum", "turbo", 0, 8)
+    fig.colorbar(im, ax=axs[0], label="m", shrink=0.7, extend="max")
     im = peta(axs[1], m, r["tiba"], "Waktu tiba", "viridis_r", 0, 60)
     axs[1].contour(m["lon"], m["lat"], np.where(m["laut"], r["tiba"], np.nan),
                    range(5, 60, 5), colors="k", linewidths=0.4)
@@ -200,14 +210,14 @@ def buat_grafik(m, r, semua, keluar):
     fig = plt.figure(figsize=(10, 7))
     ax = fig.add_subplot(projection="3d")
     air = np.where(m["laut"], r["cuplikan"][16 * 60.0], np.nan)[::s, ::s]
-    ax.plot_surface(BUJ, LIN, air, cmap="RdBu_r", vmin=-1, vmax=1, rcount=150, ccount=110)
-    ax.set_zlim(-2, 3); ax.view_init(35, -60); ax.set_title("Muka air pada t = 16 menit")
+    ax.plot_surface(BUJ, LIN, air, cmap="RdBu_r", vmin=-2, vmax=2, rcount=150, ccount=110)
+    ax.set_zlim(-4, 5); ax.view_init(35, -60); ax.set_title("Muka air pada t = 16 menit")
     ax.set_xlabel("bujur"); ax.set_ylabel("lintang"); ax.set_zlabel("eta (m)")
     fig.savefig(p("muka_air_3d.png"), dpi=150); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(6, 7), constrained_layout=True)
     waktu = sorted(r["cuplikan"])
-    im = peta(ax, m, r["cuplikan"][0.0], "", "RdBu_r", -1, 1)
+    im = peta(ax, m, r["cuplikan"][0.0], "", "RdBu_r", -2, 2)
     fig.colorbar(im, ax=ax, label="elevasi (m)", shrink=0.8)
 
     def perbarui(t):
@@ -236,7 +246,7 @@ def konvergensi():
     hasil = {}
     for dx, dt in [(2000, 4), (1000, 2), (500, 1), (250, 0.5)]:
         m = muat(dx)
-        r = simulasi(m, sumber(m, *SKENARIO["Sedang"]), dt=dt, t_akhir=1800, simpan_tiap=1800)
+        r = simulasi(m, sumber(m, SKENARIO[UTAMA]), dt=dt, t_akhir=1800, simpan_tiap=1800)
         hasil[dx] = r["rekam"][::int(round(4 / dt))]      # sampel tiap 4 detik
     ref = hasil[250]
     print("\nKonvergensi grid di stasiun lepas pantai (30 menit, acuan dx = 250 m)")
@@ -252,14 +262,14 @@ def utama(keluar="."):
     tes()
     konvergensi()
     m = muat()
-    semua = {n: simulasi(m, sumber(m, *p)) for n, p in SKENARIO.items()}
+    semua = {n: simulasi(m, sumber(m, p)) for n, p in SKENARIO.items()}
     print(f"\nGrid {len(m['x'])} x {len(m['y'])}, h maks {m['h'].max():.0f} m, "
-          f"C = {semua['Sedang']['C']:.3f}")
+          f"C = {semua[UTAMA]['C']:.3f}")
     for nama, r in semua.items():
         print(f"\nSkenario {nama}")
         for i, lok in enumerate(LOKASI):
             seri = r["rekam"][:, i]
-            tiba = np.argmax(np.abs(seri) > AMBANG)
+            tiba = np.argmax(np.abs(seri - seri[0]) > AMBANG)
             h_st = baca(m, m["h"], STASIUN_LINTANG, LOKASI[lok][1])
             print(f"  {lok:13s} h = {h_st:4.0f} m | tiba {r['waktu'][tiba] / 60:5.1f} mnt | "
                   f"maks {seri.max():5.2f} m pada {r['waktu'][seri.argmax()] / 60:5.1f} mnt | "
@@ -267,7 +277,7 @@ def utama(keluar="."):
         buj, maks, tiba = pesisir(m, r)
         print(f"  pesisir: maks {maks.max():.2f} m di {buj[maks.argmax()]:.2f} BT, "
               f"rata-rata {maks.mean():.2f} m, tiba tercepat {np.nanmin(tiba):.1f} mnt")
-    buat_grafik(m, semua["Sedang"], semua, keluar)
+    buat_grafik(m, semua[UTAMA], semua, keluar)
 
 
 if __name__ == "__main__":

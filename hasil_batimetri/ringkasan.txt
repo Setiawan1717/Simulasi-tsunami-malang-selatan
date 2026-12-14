@@ -3,32 +3,32 @@ LULUS  volume kekal
 LULUS  tidak ada fluks ke darat
 
 Konvergensi grid di stasiun lepas pantai (30 menit, acuan dx = 250 m)
-  dx = 2000 m  Ngliyep       galat gelombang = 0.138  galat puncak = 0.005
-  dx = 2000 m  Balekambang   galat gelombang = 0.261  galat puncak = 0.009
-  dx = 2000 m  Sendang Biru  galat gelombang = 0.303  galat puncak = 0.007
-  dx = 1000 m  Ngliyep       galat gelombang = 0.134  galat puncak = 0.002
-  dx = 1000 m  Balekambang   galat gelombang = 0.134  galat puncak = 0.000
-  dx = 1000 m  Sendang Biru  galat gelombang = 0.231  galat puncak = 0.002
-  dx =  500 m  Ngliyep       galat gelombang = 0.054  galat puncak = 0.000
-  dx =  500 m  Balekambang   galat gelombang = 0.150  galat puncak = 0.001
-  dx =  500 m  Sendang Biru  galat gelombang = 0.066  galat puncak = 0.001
+  dx = 2000 m  Ngliyep       galat gelombang = 0.131  galat puncak = 0.116
+  dx = 2000 m  Balekambang   galat gelombang = 0.165  galat puncak = 0.145
+  dx = 2000 m  Sendang Biru  galat gelombang = 0.149  galat puncak = 0.076
+  dx = 1000 m  Ngliyep       galat gelombang = 0.059  galat puncak = 0.067
+  dx = 1000 m  Balekambang   galat gelombang = 0.083  galat puncak = 0.074
+  dx = 1000 m  Sendang Biru  galat gelombang = 0.095  galat puncak = 0.071
+  dx =  500 m  Ngliyep       galat gelombang = 0.027  galat puncak = 0.016
+  dx =  500 m  Balekambang   galat gelombang = 0.055  galat puncak = 0.022
+  dx =  500 m  Sendang Biru  galat gelombang = 0.022  galat puncak = 0.027
 
 Grid 194 x 318, h maks 6609 m, C = 0.509
 
-Skenario Kecil
-  Ngliyep       h =  608 m | tiba   8.2 mnt | maks  0.21 m pada  14.5 mnt | min -0.10 m
-  Balekambang   h =  659 m | tiba   7.5 mnt | maks  0.20 m pada  14.1 mnt | min -0.12 m
-  Sendang Biru  h =  428 m | tiba   7.2 mnt | maks  0.25 m pada  14.3 mnt | min -0.18 m
-  pesisir: maks 1.53 m di 112.50 BT, rata-rata 0.70 m, tiba tercepat 7.5 mnt
+Skenario Mw 7,8
+  Ngliyep       h =  608 m | tiba  11.2 mnt | maks  0.44 m pada  21.7 mnt | min -0.41 m
+  Balekambang   h =  659 m | tiba  10.7 mnt | maks  0.61 m pada  21.7 mnt | min -0.58 m
+  Sendang Biru  h =  428 m | tiba  10.6 mnt | maks  0.88 m pada  38.6 mnt | min -0.81 m
+  pesisir: maks 2.93 m di 112.50 BT, rata-rata 1.48 m, tiba tercepat 10.9 mnt
 
-Skenario Sedang
-  Ngliyep       h =  608 m | tiba   5.8 mnt | maks  0.62 m pada  14.5 mnt | min -0.26 m
-  Balekambang   h =  659 m | tiba   5.7 mnt | maks  0.67 m pada  14.4 mnt | min -0.40 m
-  Sendang Biru  h =  428 m | tiba   6.0 mnt | maks  0.92 m pada  14.8 mnt | min -0.62 m
-  pesisir: maks 4.96 m di 112.71 BT, rata-rata 2.21 m, tiba tercepat 6.5 mnt
+Skenario Mw 8,2
+  Ngliyep       h =  608 m | tiba   5.3 mnt | maks  1.05 m pada  41.2 mnt | min -0.85 m
+  Balekambang   h =  659 m | tiba   5.0 mnt | maks  1.65 m pada  39.3 mnt | min -1.35 m
+  Sendang Biru  h =  428 m | tiba   5.0 mnt | maks  1.80 m pada  38.6 mnt | min -2.08 m
+  pesisir: maks 10.91 m di 112.53 BT, rata-rata 3.52 m, tiba tercepat 5.2 mnt
 
-Skenario Besar
-  Ngliyep       h =  608 m | tiba   4.7 mnt | maks  1.60 m pada  14.5 mnt | min -0.65 m
-  Balekambang   h =  659 m | tiba   4.7 mnt | maks  1.58 m pada  14.6 mnt | min -0.93 m
-  Sendang Biru  h =  428 m | tiba   5.3 mnt | maks  1.94 m pada  15.2 mnt | min -1.37 m
-  pesisir: maks 11.40 m di 112.78 BT, rata-rata 5.26 m, tiba tercepat 5.8 mnt
+Skenario Mw 8,7
+  Ngliyep       h =  608 m | tiba   1.7 mnt | maks  1.89 m pada  21.7 mnt | min -1.97 m
+  Balekambang   h =  659 m | tiba   1.4 mnt | maks  2.40 m pada  17.5 mnt | min -2.59 m
+  Sendang Biru  h =  428 m | tiba   1.8 mnt | maks  3.11 m pada  16.8 mnt | min -3.44 m
+  pesisir: maks 20.62 m di 112.53 BT, rata-rata 7.01 m, tiba tercepat 1.2 mnt

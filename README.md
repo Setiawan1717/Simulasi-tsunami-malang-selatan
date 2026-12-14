@@ -22,5 +22,6 @@ serta galat validasi dan uji konvergensi di terminal.
     python simulasi_batimetri.py
 
 Data: ETOPO 2022 (NOAA NCEI), diambil lewat ERDDAP NOAA, disimpan di `data/batimetri.npz`.
-Sumber gempa masih idealisasi dan model linear tidak menghitung genangan di darat,
-sehingga hasilnya untuk pembelajaran, bukan untuk mitigasi bencana. Hasil ada di `hasil_batimetri/`.
+Sumber gempa dihitung dengan model Okada (1985), `okada.py`, yang diuji terhadap nilai terbitan Okada.
+Skenario Mw 7,8, 8,2, dan 8,7 memakai skala ukuran sesar Strasser dkk. (2010); letak dan geometri
+sesar adalah asumsi. Model linear tidak menghitung genangan di darat, sehingga hasilnya untuk pembelajaran, bukan untuk mitigasi bencana. Hasil ada di `hasil_batimetri/`.
