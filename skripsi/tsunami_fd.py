@@ -481,7 +481,7 @@ def run_from_config(cfg_path):
         np.savetxt(os.path.join(out, "titik_amat.csv"), arr, delimiter=",",
                    header="t_s," + ",".join(n for n, _, _ in gauges), comments="")
     with open(os.path.join(out, "ringkasan.json"), "w", encoding="utf-8") as f:
-        json.dump({"nx": nx, "ny": ny, "dx_m": dx, "dt_s": res["dt"], "nsteps": res["nsteps"],
+        json.dump({"nx": nx, "ny": ny, "dx_m": dx, "x0_m": float(x0), "y0_m": float(y0), "dt_s": res["dt"], "nsteps": res["nsteps"],
                    "Mw": mw, "L_km": L / 1e3, "W_km": W / 1e3, "slip_m": slip,
                    "eta_max_m": float(res["etamax"].max()), "eta_awal_maks_m": float(eta0.max()),
                    "eta_awal_min_m": float(eta0.min()), "waktu_komputasi_s": res["runtime"]}, f, indent=2)

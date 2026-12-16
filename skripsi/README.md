@@ -38,6 +38,13 @@ Di konfigurasi ganti bagian `bathymetry` menjadi
 ```
 Raster dibaca sebagai elevasi (laut negatif), diproyeksikan ke UTM 49S (EPSG:32749), lalu h = −elevasi. Isi `center_lonlat` (pusat bidang sesar) dan `gauges` (titik amat, `lonlat`) dengan koordinat nyata. **Letak sesar, kedalaman pusat sesar, dan titik amat di `contoh_config.json` hanya contoh agar program berjalan; belum mewakili Malang Selatan.** Kedua hal itu harus kamu tentukan dari literatur (mis. Widiyantoro dkk., 2020).
 
+### Peta dan tabel hasil (luaran 2 dan 3)
+Setelah `tsunami_fd.py` selesai, buat peta tinggi gelombang maksimum, peta waktu tiba, profil sepanjang pantai, deret waktu, dan tabel titik amat:
+```
+python peta_hasil.py hasil_demo --config contoh_config.json
+```
+Keluaran ada di `hasil_demo/gambar/`: `peta_eta_maks.png`, `peta_waktu_tiba.png`, `profil_pantai.png`, `deret_waktu_titik_amat.png`, `tabel_titik_amat.csv`, `ringkasan_luaran.txt`. Waktu tiba didefinisikan sebagai saat pertama muka air mencapai ambang (default 0,05 m) ke atas; tabel titik amat juga mencatat gangguan pertama (sering berupa lembah) di kolom terpisah. Gambar dari folder `hasil_demo` hanya contoh sintetis, bukan hasil Malang Selatan.
+
 ## Hasil uji verifikasi (dijalankan di mesin pengembang, 15–16 Desember 2026)
 | Uji | Hasil |
 |---|---|
