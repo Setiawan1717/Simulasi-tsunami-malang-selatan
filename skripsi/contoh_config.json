@@ -1,0 +1,12 @@
+{
+  "keterangan": "Contoh konfigurasi DEMO dengan batimetri sintetis. Untuk penelitian sebenarnya ganti bagian bathymetry dengan type geotiff (BATNAS) dan isi lokasi sesar/titik amat dengan koordinat nyata.",
+  "output_dir": "hasil_demo",
+  "bathymetry": {"type": "synthetic", "nx": 400, "ny": 300, "dx": 2000.0},
+  "scenario": {"Mw": 8.2, "center_xy": [400000.0, 250000.0], "depth_center_km": 20.0, "strike": 278.0, "dip": 16.0, "rake": 90.0},
+  "run": {"t_end_s": 7200.0, "courant": 0.8, "manning": 0.025, "nonlinear": true, "threshold_m": 0.05, "snapshot_every_s": 1800.0, "progress_every_steps": 500},
+  "gauges": [
+    {"name": "pantai_A", "xy": [200000.0, 436000.0]},
+    {"name": "pantai_B", "xy": [400000.0, 436000.0]},
+    {"name": "pantai_C", "xy": [600000.0, 436000.0]}
+  ]
+}

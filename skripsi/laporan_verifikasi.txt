@@ -1,0 +1,32 @@
+LAPORAN VERIFIKASI tsunami_fd.py
+============================================================
+U1. Kecepatan gelombang (gelombang bidang 1D, linear, dasar datar)
+   h =    200 m : c analitik =  44.294 m/s, c simulasi =  44.285 m/s, selisih = -0.021 %  (amplitudo puncak 0.500 dan 0.500 m; analitik 0,500 m)
+   h =   1000 m : c analitik =  99.045 m/s, c simulasi =  99.024 m/s, selisih = -0.021 %  (amplitudo puncak 0.500 dan 0.500 m; analitik 0,500 m)
+   h =   4000 m : c analitik = 198.091 m/s, c simulasi = 198.049 m/s, selisih = -0.021 %  (amplitudo puncak 0.500 dan 0.500 m; analitik 0,500 m)
+   Kriteria: selisih kecepatan < 1 %  ->  LULUS
+
+U2. Kekekalan massa (basin tertutup, nonlinear, gesekan Manning, ada pulau)
+   volume awal = 1.014926e+09 m^3, langkah = 1382, simpangan relatif maks = 2.35e-16
+   Kriteria: simpangan relatif < 1e-10  ->  LULUS
+
+U3. Hukum Green (lereng landai, gelombang bidang 1D, linear)
+   h1 = 1820 m, h2 = 380 m : eta2/eta1 simulasi = 1.4813, Green = 1.4794, selisih = +0.13 %
+   Kriteria: selisih < 5 %  ->  LULUS
+
+U4. Konvergensi grid (hump Gaussian 2D, dasar datar 1000 m, linear, Courant 0,8)
+   dx =   500 m, dt = 2.8557 s, langkah = 80
+   dx =   250 m, dt = 1.4278 s, langkah = 160
+   dx =   125 m, dt = 0.7139 s, langkah = 320
+   galat RMS (500 vs 250 m) = 1.212e-04 m ; (250 vs 125 m) = 3.040e-05 m ; orde pengamatan p = 2.00
+   Kriteria: 1,7 < p < 2,3 (skema orde dua)  ->  LULUS
+
+U5. Deformasi Okada (sesar naik, strike 278, dip 16, rake 90)
+   Mw 7.8: L =  127.1 km, W =  38.7 km, slip =  4.27 m, u_z maks =  1.21 m (di sisi palung), min = -0.50 m (di sisi darat)
+   Mw 8.2: L =  216.8 km, W =  56.5 km, slip =  6.84 m, u_z maks =  2.32 m (di sisi palung), min = -0.97 m (di sisi darat)
+   Mw 8.7: L =  422.7 km, W =  90.6 km, slip = 12.30 m, u_z maks =  4.78 m (di sisi palung), min = -1.99 m (di sisi darat)
+   Pembanding independen (pyrocko, 6 geometri sesar, 1681 titik tiap geometri): selisih maksimum = 4.6e-14 m
+   Kriteria: pola angkat/turun benar (angkat di sisi palung, turun di sisi darat) dan cocok dengan pembanding  ->  LULUS
+
+RINGKASAN: U1 LULUS, U2 LULUS, U3 LULUS, U4 LULUS, U5 LULUS
+Waktu total 4 s
