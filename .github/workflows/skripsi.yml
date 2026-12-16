@@ -1,0 +1,35 @@
+name: Jalankan program skripsi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skripsi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy numba pyproj rasterio matplotlib pyrocko
+      - name: Uji verifikasi, simulasi demo, peta, konvergensi
+        shell: bash
+        working-directory: skripsi
+        run: |
+          python verifikasi.py | tee verifikasi_keluaran.txt
+          python tsunami_fd.py contoh_config.json | tee demo_keluaran.txt
+          python peta_hasil.py hasil_demo --config contoh_config.json | tee peta_keluaran.txt
+          python konvergensi.py grid contoh_config.json --dx 4000 2000 1000 | tee konvergensi_keluaran.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hasil-skripsi-demo
+          path: |
+            skripsi/laporan_verifikasi.txt
+            skripsi/verifikasi_keluaran.txt
+            skripsi/laporan_konvergensi.txt
+            skripsi/tabel_konvergensi_titik_amat.csv
+            skripsi/hasil_demo/gambar/
