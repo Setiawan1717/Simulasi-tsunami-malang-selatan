@@ -45,6 +45,13 @@ python peta_hasil.py hasil_demo --config contoh_config.json
 ```
 Keluaran ada di `hasil_demo/gambar/`: `peta_eta_maks.png`, `peta_waktu_tiba.png`, `profil_pantai.png`, `deret_waktu_titik_amat.png`, `tabel_titik_amat.csv`, `ringkasan_luaran.txt`. Waktu tiba didefinisikan sebagai saat pertama muka air mencapai ambang (default 0,05 m) ke atas; tabel titik amat juga mencatat gangguan pertama (sering berupa lembah) di kolom terpisah. Gambar dari folder `hasil_demo` hanya contoh sintetis, bukan hasil Malang Selatan.
 
+### Konvergensi grid dan validasi K, kappa (luaran 4)
+```
+python konvergensi.py grid konfigurasi.json --dx 740 370 185        # tiga resolusi, kasar ke halus (rasio 2)
+python konvergensi.py kk hasil_folder pengamatan.csv                # K dan kappa (Aida, 1978)
+```
+`grid` menjalankan skenario tiga kali lalu menulis `laporan_konvergensi.txt` dan `tabel_konvergensi_titik_amat.csv`: selisih RMS medan eta_maks antar-resolusi, orde pengamatan p, GCI (Roache) di titik amat, dan perbandingan waktu tiba. Bila nilai tidak monoton terhadap resolusi, p dan GCI tidak dihitung dan ditandai `-`. `kk` membaca `pengamatan.csv` (lihat `pengamatan_template.csv`; kolom `nama,x_m,y_m,tinggi_obs_m` atau `nama,lon,lat,tinggi_obs_m`) dan menghitung K dan kappa dengan kriteria 0,8 < K < 1,2 dan kappa < 1,45. **Data pengamatan (run-up survei atau marigram) harus kamu ambil dari literatur; program tidak menyediakannya.**
+
 ## Hasil uji verifikasi (dijalankan di mesin pengembang, 15–16 Desember 2026)
 | Uji | Hasil |
 |---|---|
